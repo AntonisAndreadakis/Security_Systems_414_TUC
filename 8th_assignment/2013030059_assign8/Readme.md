@@ -87,6 +87,9 @@ little-endian]` = 52 bytes, using the address and offset derived in step 1
 (`--target`/`--offset` can override them, e.g. to point at a different
 address or adapt to a rebuilt binary with a different layout):
 
+For safety, `--output` must resolve inside the current working directory.
+Paths that escape it, including through a symlink, are rejected.
+
 ```sh
 python3 generate_exploit.py -o myRes.txt
 # Wrote 52-byte exploit payload to myRes.txt
