@@ -378,7 +378,6 @@ static int stream_path(FILE *stream, char output[PATH_MAX])
 {
 	char proc_path[64];
 	ssize_t length;
-	size_t count;
 	int descriptor;
 
 	if (stream == NULL)
@@ -388,16 +387,11 @@ static int stream_path(FILE *stream, char output[PATH_MAX])
 		return -1;
 	if (snprintf(proc_path, sizeof(proc_path), "/proc/self/fd/%d", descriptor) < 0)
 		return -1;
+	memset(output, 0, PATH_MAX);
 	length = readlink(proc_path, output, PATH_MAX - 1);
 	if (length < 0)
 		return -1;
-	/* readlink() cannot return more than the size we asked for (PATH_MAX-1),
-	 * but spell that bound out explicitly, on the exact variable used to
-	 * index output[], rather than relying on it. */
-	count = (size_t)length;
-	if (count >= PATH_MAX)
-		return -1;
-	output[count] = '\0';
+	output[PATH_MAX - 1] = '\0';
 	return 0;
 }
 
